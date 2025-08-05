@@ -6,6 +6,7 @@ import sys
 from parsl import Config, HighThroughputExecutor
 from proxystore.store import Store
 from proxystore.connectors.file import FileConnector
+from parsl.monitoring import MonitoringHub
 
 from examol.reporting.markdown import MarkdownReporter
 from examol.score.rdkit import make_knn_model, RDKitScorer
@@ -18,8 +19,8 @@ from examol.select.baseline import GreedySelector
 from examol.specify import ExaMolSpecification
 
 # Parameters you may want to configure
-num_random: int = 2  # Number of randomly-selected molecules to run
-num_total: int = 8  # Total number of molecules to run
+num_random: int = 6  # Number of randomly-selected molecules to run
+num_total: int = 14  # Total number of molecules to run
 
 # Get my path. We'll want to provide everything as absolute paths, as they are relative to this file
 my_path = Path().absolute()
@@ -54,6 +55,7 @@ is_mac = sys.platform == 'darwin'
 config = Config(
     executors=[HighThroughputExecutor(max_workers_per_node=1)],
     run_dir=str((my_path / 'parsl-logs')),
+    monitoring=MonitoringHub(monitoring_debug=True, resource_monitoring_interval=1, resource_monitoring_enabled=True),
 )
 store = Store(name='file', connector=FileConnector(store_dir=str(my_path / 'proxystore')), metrics=True)
 
