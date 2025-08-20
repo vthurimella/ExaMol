@@ -53,7 +53,7 @@ reporter = MarkdownReporter()
 # Make the parsl (compute) and proxystore (optional data fabric) configuration
 is_mac = sys.platform == 'darwin'
 config = Config(
-    executors=[HighThroughputExecutor(max_workers_per_node=1)],
+    executors=[HighThroughputExecutor(max_workers_per_node=128)],
     run_dir=str((my_path / 'parsl-logs')),
     monitoring=MonitoringHub(monitoring_debug=True, resource_monitoring_interval=1, resource_monitoring_enabled=True),
 )
